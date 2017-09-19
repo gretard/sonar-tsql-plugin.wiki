@@ -1,10 +1,16 @@
 # Sonar TSQL plugin #
 ## Description ##
+Currently plug-in supports:
 
-## Installation ##
+- 14 code analysis rules by Microsoft. Details can be found at [https://msdn.microsoft.com/en-us/library/dd172133(v=vs.100).aspx](https://msdn.microsoft.com/en-us/library/dd172133(v=vs.100).aspx "https://msdn.microsoft.com/en-us/library/dd172133(v=vs.100).aspx").
+- 120 code analysis rules by SQL Code Guard tool. Details can be found at [http://sqlcodeguard.com/index-database-issues.html](http://sqlcodeguard.com/index-database-issues.html "http://sqlcodeguard.com/index-database-issues.html")
+- Experimental keyword highlighting and copy/paste detectiong using T-SQL grammar from (https://github.com/antlr/grammars-v4/tree/master/tsql)
+- 5 custom rules to detect the following issues:
+    - WAITFOR is used
+    - SELECT * is used
+    - INSERT statement without columns listed
+    - ORDER BY clause contains positional references
+    - Dynamic SQL is used
+- Support for adding your custom rules defined in xml format. See [[Custom rules]] section for more details.
 
 
-## Plugin configuration ##
-
-##  Custom rules ##
-Plugin supports writing your custom rules.
