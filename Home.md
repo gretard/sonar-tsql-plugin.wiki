@@ -11,7 +11,6 @@ Currently plug-in supports:
 	- C003 - INSERT statement without columns listed
 	- C004 - ORDER BY clause contains positional references
 	- C005 - EXECUTE/EXEC for dynamic query is used
-	- C006 - Non schema qualified object name
 	- C007 - NOLOCK hint used
 
 - Support for adding your custom rules defined in xml format. See [[Custom rules]] section for more details.
