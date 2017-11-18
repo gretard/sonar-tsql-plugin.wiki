@@ -189,17 +189,19 @@ Below is an example of a custom rule reporting all WAITFOR statements found.
 For example, statement *WAITFOR '10:00:00';* will be parsed as:
 
 ```
-Tsql_fileContext: WAITFOR'10:00:00';<EOF>
-	BatchContext: WAITFOR'10:00:00';
-		Sql_clausesContext: WAITFOR'10:00:00';
-			Sql_clauseContext: WAITFOR'10:00:00';
-				Waitfor_statementContext: WAITFOR'10:00:00';
-					TerminalNodeImpl: WAITFOR
-					Primitive_expressionContext: '10:00:00'
-						ConstantContext: '10:00:00'
-							TerminalNodeImpl: '10:00:00'
-					TerminalNodeImpl: ;
-	TerminalNodeImpl: <EOF>
+Tsql_fileContext@0: WAITFOR'10:00:00';<EOF>
+	BatchContext@1: WAITFOR'10:00:00';
+		Sql_clausesContext@2: WAITFOR'10:00:00';
+			Sql_clauseContext@3: WAITFOR'10:00:00';
+				Cfl_statementContext@4: WAITFOR'10:00:00';
+					Waitfor_statementContext@5: WAITFOR'10:00:00';
+						TerminalNodeImpl@6: WAITFOR
+						ExpressionContext@6: '10:00:00'
+							Primitive_expressionContext@7: '10:00:00'
+								ConstantContext@8: '10:00:00'
+									TerminalNodeImpl@9: '10:00:00'
+						TerminalNodeImpl@6: ;
+	TerminalNodeImpl@1: <EOF>
 ```
 
 
@@ -209,94 +211,83 @@ How custom rules work:
 2. As rule mode is set to *SINGLE* and *FailIfFound* - all lines where  node types *Waitfor_statementContext* were found will be reported as violating this rule. 
 
 
-
-
 ### Creating more complex custom rules ###
 
 Below is an example of a rule finding issues where select statements contain asterisks.
 
 ```
  <rule>
-        <key>CC002</key>
+        <key>C002</key>
         <name>SELECT * is used</name>
-        <internalKey>CC002</internalKey>
-        <description>SELECT * is used. Please list names.</description>
+        <internalKey>C002</internalKey>
+        <description>&lt;h2&gt;Description&lt;/h2&gt;&lt;p&gt;SELECT * is used. Please list names.&lt;/p&gt;&lt;h2&gt;Code examples&lt;/h2&gt;&lt;h3&gt;Non-compliant&lt;/h3&gt;&lt;pre&gt;&lt;code&gt;SELECT * from dbo.test;&lt;/code&gt;&lt;/pre&gt;&lt;h3&gt;Compliant&lt;/h3&gt;&lt;pre&gt;&lt;code&gt;SELECT name, surname from dbo.test;&lt;/code&gt;&lt;/pre&gt;&lt;pre&gt;&lt;code&gt;SELECT name, surname, 1 * 3 from dbo.test;&lt;/code&gt;&lt;/pre&gt;</description>
+        <severity>MINOR</severity>
+        <remediationFunction>LINEAR</remediationFunction>
+        <debtRemediationFunctionCoefficient>2min</debtRemediationFunctionCoefficient>
+        <tag>design</tag>
         <ruleImplementation>
             <names>
-                <textItem>Select_listContext</textItem> <!--(1) -->
+                <textItem>Select_list_elemContext</textItem>
             </names>
-            <textToFind/>
+            <textToFind>
+                <textItem>*</textItem>
+            </textToFind>
             <parentRules/>
-            <childrenRules> <!--(2) -->
-                <ruleImplementation>
-                    <names>
-                        <textItem>Select_list_elemContext</textItem>
-                    </names>
-                    <textToFind>
-                        <textItem>*</textItem>
-                    </textToFind>
-                    <parentRules/>
-                    <childrenRules/>
-                    <siblingsRules/>
-                    <usesRules/>
-                    <ruleViolationMessage>SELECT * is used</ruleViolationMessage>
-                    <times>0</times>
-                    <ruleMode>Single</ruleMode>
-                    <ruleMatchType>TextAndClass</ruleMatchType>
-                    <ruleResultType>FailIfFound</ruleResultType>
-                    <textCheckType>Strict</textCheckType>
-                    <violatingRulesCodeExamples/>
-                    <compliantRulesCodeExamples/>
-                </ruleImplementation>
-            </childrenRules>
+            <childrenRules/>
             <siblingsRules/>
             <usesRules/>
-            <times>0</times>
-            <ruleMode>Single</ruleMode>
-            <ruleMatchType>Default</ruleMatchType>
-            <ruleResultType>Default</ruleResultType>
-            <textCheckType>Default</textCheckType>
+            <ruleViolationMessage>SELECT * was used</ruleViolationMessage>
+            <times>1</times>
+            <distance>0</distance>
+            <index>0</index>
+            <indexCheckType>Default</indexCheckType>
+            <distanceCheckType>Default</distanceCheckType>
+            <ruleMode>Default</ruleMode>
+            <ruleMatchType>TextAndClass</ruleMatchType>
+            <ruleResultType>FailIfFound</ruleResultType>
+            <textCheckType>Strict</textCheckType>
             <violatingRulesCodeExamples>
                 <ruleCodeExample>SELECT * from dbo.test;</ruleCodeExample>
             </violatingRulesCodeExamples>
             <compliantRulesCodeExamples>
                 <ruleCodeExample>SELECT name, surname from dbo.test;</ruleCodeExample>
- <ruleCodeExample>SELECT name, surname, 1 * 3 from dbo.test;</ruleCodeExample>
+                <ruleCodeExample>SELECT name, surname, 1 * 3 from dbo.test;</ruleCodeExample>
             </compliantRulesCodeExamples>
         </ruleImplementation>
     </rule>
 ```
-For example, statement *SELECT * FROM dbo.test;* will be parsed as:
+For example, statement *SELECT * from dbo.test;* will be parsed as:
 
 ```
-Tsql_fileContext: SELECT*FROMdbo.test;<EOF>
-	BatchContext: SELECT*FROMdbo.test;
-		Sql_clausesContext: SELECT*FROMdbo.test;
-			Sql_clauseContext: SELECT*FROMdbo.test;
-				Dml_clauseContext: SELECT*FROMdbo.test;
-					Select_statementContext: SELECT*FROMdbo.test;
-						Query_expressionContext: SELECT*FROMdbo.test
-							Query_specificationContext: SELECT*FROMdbo.test
-								TerminalNodeImpl: SELECT
-								Select_listContext: *
-									Select_list_elemContext: *
-										TerminalNodeImpl: *
-								TerminalNodeImpl: FROM
-								Table_sourcesContext: dbo.test
-									Table_sourceContext: dbo.test
-										Table_source_item_joinedContext: dbo.test
-											Table_source_itemContext: dbo.test
-												Table_name_with_hintContext: dbo.test
-													Table_nameContext: dbo.test
-														IdContext: dbo
-															Simple_idContext: dbo
-																TerminalNodeImpl: dbo
-														TerminalNodeImpl: .
-														IdContext: test
-															Simple_idContext: test
-																TerminalNodeImpl: test
-						TerminalNodeImpl: ;
-	TerminalNodeImpl: <EOF>s
+Tsql_fileContext@0: SELECT*FROMDBO.TEST;<EOF>
+	BatchContext@1: SELECT*FROMDBO.TEST;
+		Sql_clausesContext@2: SELECT*FROMDBO.TEST;
+			Sql_clauseContext@3: SELECT*FROMDBO.TEST;
+				Dml_clauseContext@4: SELECT*FROMDBO.TEST;
+					Select_statementContext@5: SELECT*FROMDBO.TEST;
+						Query_expressionContext@6: SELECT*FROMDBO.TEST
+							Query_specificationContext@7: SELECT*FROMDBO.TEST
+								TerminalNodeImpl@8: SELECT
+								Select_listContext@8: *
+									Select_list_elemContext@9: *
+										AsteriskContext@10: *
+											TerminalNodeImpl@11: *
+								TerminalNodeImpl@8: FROM
+								Table_sourcesContext@8: DBO.TEST
+									Table_sourceContext@9: DBO.TEST
+										Table_source_item_joinedContext@10: DBO.TEST
+											Table_source_itemContext@11: DBO.TEST
+												Table_name_with_hintContext@12: DBO.TEST
+													Table_nameContext@13: DBO.TEST
+														IdContext@14: DBO
+															Simple_idContext@15: DBO
+																TerminalNodeImpl@16: DBO
+														TerminalNodeImpl@14: .
+														IdContext@14: TEST
+															Simple_idContext@15: TEST
+																TerminalNodeImpl@16: TEST
+						TerminalNodeImpl@6: ;
+	TerminalNodeImpl@1: <EOF>
 ```
 
 How custom rule works:
