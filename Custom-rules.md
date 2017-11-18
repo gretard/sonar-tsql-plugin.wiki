@@ -70,7 +70,7 @@ Mandatory fields for rule:
 		- Less - checks if node's distance to parent node is less than expected value
 		- Equals - checks if node's distance to parent node is equal to the expected value
 
-Schema can be found at **/sonar-tsql-plugin/src/main/resources/schemas/customRules.xsd**.
+Schema can be found at [/sonar-tsql-plugin/src/main/resources/schemas/customRules.xsd](https://github.com/gretard/sonar-tsql-plugin/blob/master/sonar-tsql-plugin/src/main/resources/schemas/customRules.xsd_).
 
 Below is an example of an xml file contents for with rules:
 
