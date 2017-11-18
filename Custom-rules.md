@@ -323,10 +323,11 @@ How custom rule works:
 For example, if you wanted to create a rule requiring that each SELECT statement ends with semicolon, you could use the following definition:
 
 ```
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <rule>
-    <key>C011</key>
+    <key>Example1</key>
     <name>Select statement should end with semicolon</name>
-    <internalKey>C011</internalKey>
+    <internalKey>Example1</internalKey>
     <description>Select statement should end with semicolon&lt;h2&gt;Code examples&lt;/h2&gt;&lt;h3&gt;Non-compliant&lt;/h3&gt;&lt;pre&gt;&lt;code&gt;SELECT * from dbo.test where name like '%test%'&lt;/code&gt;&lt;/pre&gt;&lt;h3&gt;Compliant&lt;/h3&gt;&lt;pre&gt;&lt;code&gt;SELECT * from dbo.test where name like '%test%';&lt;/code&gt;&lt;/pre&gt;</description>
     <ruleImplementation>
         <names>
@@ -352,7 +353,7 @@ For example, if you wanted to create a rule requiring that each SELECT statement
                 <indexCheckType>Equals</indexCheckType>
                 <distanceCheckType>Equals</distanceCheckType>
                 <ruleMode>Default</ruleMode>
-                <ruleMatchType>ClassOnly</ruleMatchType>
+                <ruleMatchType>TextAndClass</ruleMatchType>
                 <ruleResultType>FailIfNotFound</ruleResultType>
                 <textCheckType>Strict</textCheckType>
                 <violatingRulesCodeExamples/>
@@ -380,7 +381,7 @@ For example, if you wanted to create a rule requiring that each SELECT statement
 </rule>
 ```
 
-Tree for sample code (select * from dbo.test):
+Tree for sample code (select * from dbo.test;):
 
 ```
 Tsql_fileContext@0: SELECT*FROMDBO.TEST;<EOF>
@@ -413,6 +414,19 @@ Tsql_fileContext@0: SELECT*FROMDBO.TEST;<EOF>
 						TerminalNodeImpl@6: ;
 	TerminalNodeImpl@1: <EOF>
 ```
+
+Rule application:
+
+```
+Found candidate with text SELECT*FROMDBO.TESTWHERENAMELIKE'%TEST%'; of class Select_statementContext against rule: [Select_statementContext] classes and [] text
+Found 1 candidates against [match: CLASS_ONLY, result: DEFAULT] rule: [Select_statementContext] classes and [] text
+	Node matching rule: SELECT*FROMDBO.TESTWHERENAMELIKE'%TEST%'; Select_statementContext Distance: 0 Index: 0 Index2: 0
+Found 1 candidates against [match: TEXT_AND_CLASS, result: FAIL_IF_NOT_FOUND] rule: [TerminalNodeImpl] classes and [;] text
+	Node matching rule: ; TerminalNodeImpl Distance: 1 Index: 2 Index2: -1
+```
+
+As rule was set to FAIL_IF_NOT_FOUND as rule was satisfied, then no issue is reported.
+
 
 ### Supported names values ###
 These are the following values availble for names values:
