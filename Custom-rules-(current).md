@@ -158,32 +158,40 @@ java -jar rulesHelper.jar verify file "c:/sonar/myExampleRepo.customRules"
 Below is an example of a custom rule reporting all WAITFOR statements found.
 
 ```
-<sql-rules repoName="Demo rules" repoKey="tsqlDemoRepo">
-  <rule>
-        <key>CC001</key>
-        <name>Waitfor is used.</name>
-        <internalKey>CC001</internalKey>
-        <description>Waitfor is used</description>
+    <rule>
+        <key>C001</key>
+        <name>WAITFOR is used</name>
+        <internalKey>C001</internalKey>
+        <description>WAITFOR is used.&lt;h2&gt;Code examples&lt;/h2&gt;&lt;h3&gt;Non-compliant&lt;/h3&gt;&lt;pre&gt;&lt;code&gt;WAITFOR '10:00:00';&lt;/code&gt;&lt;/pre&gt;</description>
+        <severity>MINOR</severity>
+        <remediationFunction>LINEAR</remediationFunction>
+        <debtRemediationFunctionCoefficient>2min</debtRemediationFunctionCoefficient>
+        <tag>performance</tag>
         <ruleImplementation>
             <names>
-                <textItem>Waitfor_statementContext</textItem> <!--(1) -->
+                <textItem>Waitfor_statementContext</textItem>
             </names>
             <textToFind/>
             <parentRules/>
             <childrenRules/>
             <siblingsRules/>
             <usesRules/>
-            <ruleViolationMessage>Waitfor is used.</ruleViolationMessage>
-            <times>0</times>
-            <ruleMode>Single</ruleMode> <!--(2) -->
+            <ruleViolationMessage>WAITFOR is used.</ruleViolationMessage>
+            <times>1</times>
+            <distance>0</distance>
+            <index>0</index>
+            <indexCheckType>Default</indexCheckType>
+            <distanceCheckType>Default</distanceCheckType>
+            <ruleMode>Default</ruleMode>
             <ruleMatchType>ClassOnly</ruleMatchType>
-            <ruleResultType>FailIfFound</ruleResultType> <!--(2) -->
+            <ruleResultType>FailIfFound</ruleResultType>
             <textCheckType>Default</textCheckType>
-            <violatingRulesCodeExamples/>
+            <violatingRulesCodeExamples>
+                <ruleCodeExample>WAITFOR '10:00:00';</ruleCodeExample>
+            </violatingRulesCodeExamples>
             <compliantRulesCodeExamples/>
         </ruleImplementation>
     </rule>
-</sql-rules>
 ```
 
 For example, statement *WAITFOR '10:00:00';* will be parsed as:
