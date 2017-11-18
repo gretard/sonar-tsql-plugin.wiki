@@ -318,6 +318,69 @@ How custom rule works:
 1. Finds all nodes of type *Select_listContext*
 2. As rule mode is set to *SINGLE* and *FailIfFound* - all nodes are checked if any of the nodes contain child where its text value is equal to * as text check mode is set to *Strict*. Then such nodes are reported as having issues. If mode would be set to *Contains*, then statements such as *SELECT 1 * 3* would be reported as well. 
 
+### Creating more complex custom rule with distance ###
+
+For example, if you wanted to create a rule requiring that each SELECT statement ends with semicolon, you could use the following definition:
+
+```
+<rule>
+    <key>C011</key>
+    <name>Select statement should end with semicolon</name>
+    <internalKey>C011</internalKey>
+    <description>Select statement should end with semicolon&lt;h2&gt;Code examples&lt;/h2&gt;&lt;h3&gt;Non-compliant&lt;/h3&gt;&lt;pre&gt;&lt;code&gt;SELECT * from dbo.test where name like '%test%'&lt;/code&gt;&lt;/pre&gt;&lt;h3&gt;Compliant&lt;/h3&gt;&lt;pre&gt;&lt;code&gt;SELECT * from dbo.test where name like '%test%';&lt;/code&gt;&lt;/pre&gt;</description>
+    <ruleImplementation>
+        <names>
+            <textItem>Select_statementContext</textItem>
+        </names>
+        <textToFind/>
+        <parentRules/>
+        <childrenRules>
+            <ruleImplementation>
+                <names>
+                    <textItem>TerminalNodeImpl</textItem>
+                </names>
+                <textToFind>
+                    <textItem>;</textItem>
+                </textToFind>
+                <parentRules/>
+                <childrenRules/>
+                <siblingsRules/>
+                <usesRules/>
+                <times>1</times>
+                <distance>1</distance>
+                <index>-1</index>
+                <indexCheckType>Equals</indexCheckType>
+                <distanceCheckType>Equals</distanceCheckType>
+                <ruleMode>Default</ruleMode>
+                <ruleMatchType>ClassOnly</ruleMatchType>
+                <ruleResultType>FailIfNotFound</ruleResultType>
+                <textCheckType>Strict</textCheckType>
+                <violatingRulesCodeExamples/>
+                <compliantRulesCodeExamples/>
+            </ruleImplementation>
+        </childrenRules>
+        <siblingsRules/>
+        <usesRules/>
+        <times>1</times>
+        <distance>0</distance>
+        <index>0</index>
+        <indexCheckType>Default</indexCheckType>
+        <distanceCheckType>Default</distanceCheckType>
+        <ruleMode>Default</ruleMode>
+        <ruleMatchType>ClassOnly</ruleMatchType>
+        <ruleResultType>Default</ruleResultType>
+        <textCheckType>Default</textCheckType>
+        <violatingRulesCodeExamples>
+            <ruleCodeExample>SELECT * from dbo.test where name like '%test%'</ruleCodeExample>
+        </violatingRulesCodeExamples>
+        <compliantRulesCodeExamples>
+            <ruleCodeExample>SELECT * from dbo.test where name like '%test%';</ruleCodeExample>
+        </compliantRulesCodeExamples>
+    </ruleImplementation>
+</rule>
+```
+
+
 ### Supported names values ###
 These are the following values availble for names values:
 
