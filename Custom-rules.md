@@ -419,9 +419,9 @@ Rule application:
 
 ```
 Found candidate with text SELECT*FROMDBO.TESTWHERENAMELIKE'%TEST%'; of class Select_statementContext against rule: [Select_statementContext] classes and [] text
-Found 1 candidates against [match: CLASS_ONLY, result: DEFAULT] rule: [Select_statementContext] classes and [] text
+Found 1 candidates against [match: CLASS_ONLY, result: DEFAULT, distance 0, index: 0, indexCheck DEFAULT, distanceCheck: DEFAULT] rule: [Select_statementContext] classes and [] text
 	Node matching rule: SELECT*FROMDBO.TESTWHERENAMELIKE'%TEST%'; Select_statementContext Distance: 0 Index: 0 Index2: 0
-Found 1 candidates against [match: TEXT_AND_CLASS, result: FAIL_IF_NOT_FOUND] rule: [TerminalNodeImpl] classes and [;] text
+Found 1 candidates against [match: TEXT_AND_CLASS, result: FAIL_IF_NOT_FOUND, distance 1, index: -1, indexCheck EQUALS, distanceCheck: EQUALS] rule: [TerminalNodeImpl] classes and [;] text
 	Node matching rule: ; TerminalNodeImpl Distance: 1 Index: 2 Index2: -1
 ```
 
