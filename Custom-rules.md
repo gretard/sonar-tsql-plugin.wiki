@@ -70,7 +70,7 @@ Mandatory fields for rule:
 		- Less - checks if node's distance to parent node is less than expected value
 		- Equals - checks if node's distance to parent node is equal to the expected value
 
-Schema can be found at [/sonar-tsql-plugin/src/main/resources/schemas/customRules.xsd](https://github.com/gretard/sonar-tsql-plugin/blob/master/sonar-tsql-plugin/src/main/resources/schemas/customRules.xsd_).
+Schema can be found at [/sonar-tsql-plugin/src/main/resources/schemas/customRules.xsd](https://github.com/gretard/sonar-tsql-plugin/blob/master/sonar-tsql-plugin/src/main/resources/schemas/customRules.xsd).
 
 Below is an example of an xml file contents for with rules:
 
@@ -152,9 +152,9 @@ Below is an example of an xml file contents for with rules:
 </sql-rules>
 ```
 
-To start building custom rules, you can also look into example at ** sonar-tsql-plugin/Example/customRules/myExampleRepo.customRules**.
+To start building custom rules, you can also look into example at  [example file](https://github.com/gretard/sonar-tsql-plugin/raw/master/Example/customRules/myExampleRepo.customRules).
 
-In addition to this, there is a small command line tool allowing to verify rules [rulesHelper.jar](https://github.com/gretard/sonar-tsql-plugin/releases/download/0.6.0-alpha1/rulesHelper.jar "rulesHelper.jar") against code in the violatingRulesCodeExamples/compliantRulesCodeExamples sections. And also it allwos to print tree of parsed T-SQL code.
+In addition to this, there is a small command line tool allowing to verify rules [rulesHelper.jar](https://github.com/gretard/sonar-tsql-plugin/releases/download/0.6.1-alpha1/rulesHelper.jar "rulesHelper.jar") against code in the violatingRulesCodeExamples/compliantRulesCodeExamples sections. And also it allows to print tree of parsed T-SQL code.
 
 Printing tree of *select 1* statement:
 
