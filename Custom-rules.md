@@ -380,6 +380,39 @@ For example, if you wanted to create a rule requiring that each SELECT statement
 </rule>
 ```
 
+Tree for sample code (select * from dbo.test):
+
+```
+Tsql_fileContext@0: SELECT*FROMDBO.TEST;<EOF>
+	BatchContext@1: SELECT*FROMDBO.TEST;
+		Sql_clausesContext@2: SELECT*FROMDBO.TEST;
+			Sql_clauseContext@3: SELECT*FROMDBO.TEST;
+				Dml_clauseContext@4: SELECT*FROMDBO.TEST;
+					Select_statementContext@5: SELECT*FROMDBO.TEST;
+						Query_expressionContext@6: SELECT*FROMDBO.TEST
+							Query_specificationContext@7: SELECT*FROMDBO.TEST
+								TerminalNodeImpl@8: SELECT
+								Select_listContext@8: *
+									Select_list_elemContext@9: *
+										AsteriskContext@10: *
+											TerminalNodeImpl@11: *
+								TerminalNodeImpl@8: FROM
+								Table_sourcesContext@8: DBO.TEST
+									Table_sourceContext@9: DBO.TEST
+										Table_source_item_joinedContext@10: DBO.TEST
+											Table_source_itemContext@11: DBO.TEST
+												Table_name_with_hintContext@12: DBO.TEST
+													Table_nameContext@13: DBO.TEST
+														IdContext@14: DBO
+															Simple_idContext@15: DBO
+																TerminalNodeImpl@16: DBO
+														TerminalNodeImpl@14: .
+														IdContext@14: TEST
+															Simple_idContext@15: TEST
+																TerminalNodeImpl@16: TEST
+						TerminalNodeImpl@6: ;
+	TerminalNodeImpl@1: <EOF>
+```
 
 ### Supported names values ###
 These are the following values availble for names values:
