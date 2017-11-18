@@ -35,7 +35,7 @@ Mandatory fields for rule:
 	- siblingsRules- defines array of rules of type ruleImplementation which will be applied for node's siblings
 	- usesRules - defines array of rules of type ruleImplementation which will be applied for node's similar to current node, i.e. contains same cursor name
 	- ruleViolationMesssage - contains text shown by SonarQube server
-	- times - if ruleResultType is set to FailIfLessFound or FailIfMoreFound then this value is compared against actual nodes violating that rule and failed accordingly
+	- times - if ruleResultType is set to FailIfLessFound or FailIfMoreFound then this value is compared against actual number of nodes violating that rule and failing accordingly
 	- ruleMode - can be SINGLE or GROUP. If  SINGLE then all nodes matching rule will be treated differently, i.e. for each select statement rule will be applied. If mode is set to GROUP, then plugin will try to group matching nodes and apply rule once, i.e. when searching for cursors with same names.
 	- ruleMatchType - defines how plugin will be applying rules, can be:
 		- Full - will check if selected node's class matches, contains specified text if any and node contains text which was found for by other rules
@@ -54,7 +54,19 @@ Mandatory fields for rule:
 		- Regexp - will be checked if node's text matches regexp
 		- Strict - equals  operator will be used
    - violatingRulesCodeExamples/compliantRulesCodeExamples - can contain examples of compliant and non-compliant code 
-   
+   - distance - specifies how far node node should be from parent so that it is selected
+   - index - specifies which node to select, if negative - elements is selected in reverse order, for example -1 can be used to select last child element
+   - indexCheckType - specifies how to compare node's index, can be:
+           - Default - does not nothing
+           - More - checks if node's index to parent node is more than expected value
+           - Less - checks if node's index to parent node is less than expected value
+           - Equals - checks if node's index to parent node is equal to the expected value
+   - distanceCheckType - specifies how to compare node's distance, can be:
+           - Default - does not nothing
+           - More - checks if node's distance to parent node is more than expected value
+           - Less - checks if node's distance to parent node is less than expected value
+           - Equals - checks if node's distance to parent node is equal to the expected value
+
 Schema can be found at **/sonar-tsql-plugin/src/main/resources/schemas/customRules.xsd**.
 
 Below is an example of an xml file contents for with rules:
