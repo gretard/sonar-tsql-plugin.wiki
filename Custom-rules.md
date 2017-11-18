@@ -57,15 +57,15 @@ Mandatory fields for rule:
    - distance - specifies how far node node should be from parent so that it is selected
    - index - specifies which node to select, if negative - elements is selected in reverse order, for example -1 can be used to select last child element
    - indexCheckType - specifies how to compare node's index, can be:
-           - Default - does not nothing
-           - More - checks if node's index to parent node is more than expected value
-           - Less - checks if node's index to parent node is less than expected value
-           - Equals - checks if node's index to parent node is equal to the expected value
+		- Default - does not nothing
+                - More - checks if node's index to parent node is more than expected value
+                - Less - checks if node's index to parent node is less than expected value
+                - Equals - checks if node's index to parent node is equal to the expected value
    - distanceCheckType - specifies how to compare node's distance, can be:
-           - Default - does not nothing
-           - More - checks if node's distance to parent node is more than expected value
-           - Less - checks if node's distance to parent node is less than expected value
-           - Equals - checks if node's distance to parent node is equal to the expected value
+                - Default - does not nothing
+                - More - checks if node's distance to parent node is more than expected value
+                - Less - checks if node's distance to parent node is less than expected value
+                - Equals - checks if node's distance to parent node is equal to the expected value
 
 Schema can be found at **/sonar-tsql-plugin/src/main/resources/schemas/customRules.xsd**.
 
