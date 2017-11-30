@@ -8,6 +8,7 @@ It is possible to control plugin behaviour by specifying the following parameter
 - **sonar.tsql.skip.cpd** - flag to skip cpd token addition (this might be time consuming process)
 - **sonar.tsql.customrules.paths** - a comma separated list of paths to the custom rules, defaults to empty value. If you are specifying this value, then on SonarQube server this needs to be absolute paths to files or directories, for example "c:\sonar-rules,c:\sonar\company.customRules,c:\sonar\othercompany.customRules"
 - **sonar.tsql.customrules.prefix** - defines file extension which will be looked for in the custom paths so that custom rules can be loaded, defaults to *.customRules*
+- **sonar.tsql.file.suffixes** - defines file extensions which will be scanned and treated as T-SQL language files. Defaults to *.sql*
 
 ### Using default configuration ###
 In example, the following settings will force plugin to run *C:\\Program Files (x86)\\SqlCodeGuard\\SqlCodeGuard.Cmd.exe* and pick up any *staticcodeanalysis.results.xml* produced by msbuild which are found in the sources directory
