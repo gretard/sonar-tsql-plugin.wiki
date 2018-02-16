@@ -13,6 +13,10 @@ Plugin supports the following rules:
 - C011 - Defined foreign key is not using recommended naming convention
 - C012 - Comparison operator to check if value is null used
 - C013 - Defined index name is not using recommended naming convention
+- C014 - OR verb is used in WHERE clause
+- C015 - UNION operator is used
+- C016 - IN/NOT IN is used
+- C017 - ORDER BY clause does not contain order (ASC/DESC)
 
 ## C001 - WAITFOR is used ##
 WAITFOR is used.
@@ -91,6 +95,8 @@ WAITFOR is used.
 
 `SELECT name, surname from dbo.test where date between 2008-10-10 and 2010-10-10;`
 
+`SELECT max(price) from dbo.items;`
+
 ### Non-compliant examples ###
 
 `SELECT name, surname from dbo.test where year(date) > 2008`
@@ -158,4 +164,54 @@ PRIMARY KEY (Id)
 ### Non-compliant examples ###
 
 `CREATE UNIQUE INDEX Test_Name on dbo.test (Name);`
+
+## C014 - OR verb is used in WHERE clause ##
+<p>It is  advisable to consider using UNION/UNION ALL operator instead of OR verb in the WHERE clause.</p>
+
+### Compliant examples ###
+
+`SELECT name, surname, count from dbo.test where name = 'or' and surname = 'TestOR';`
+
+### Non-compliant examples ###
+
+`SELECT name, surname, count from dbo.test where name = 'Test' OR surname = 'Testor';`
+
+## C015 - UNION operator is used ##
+<p>It is  advisable to consider using UNION ALL operator instead of UNION.</p>
+
+### Compliant examples ###
+
+`SELECT name, surname, count from dbo.test union all SELECT name, surname, count from dbo.test2;`
+
+### Non-compliant examples ###
+
+`SELECT name, surname, count from dbo.test union SELECT name, surname, count from dbo.test2;`
+
+## C016 - IN/NOT IN is used ##
+<p>Consider using EXISTS/NOT EXISTS operator instead of IN.</p>
+
+### Compliant examples ###
+
+`SELECT name, surname, count from dbo.test where locationID in (1,2,3);`
+
+`SELECT name, surname, count from dbo.test where locationID not in (1,2,3);`
+
+`SELECT name, surname, count from dbo.test where exists (select 1 from dbo.locations where id = locationID);`
+
+### Non-compliant examples ###
+
+`SELECT name, surname, count from dbo.test where locationID in (select id from dbo.locations);`
+
+`SELECT name, surname, count from dbo.test where locationID not in (select id from dbo.locations);`
+
+## C017 - ORDER BY clause does not contain order (ASC/DESC) ##
+<p>It is advisable to specidy order how rows should be ordered.</p>
+
+### Compliant examples ###
+
+`SELECT name, surname from dbo.test order by name desc, surname asc;`
+
+### Non-compliant examples ###
+
+`SELECT name, surname from dbo.test order by name, surname asc;`
 
