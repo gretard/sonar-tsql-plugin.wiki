@@ -1,6 +1,6 @@
 # Rules #
 
-Plugin supports the following rules:
+Plugin supports the following 15 rules:
 
 - C001 - WAITFOR is used
 - C002 - SELECT * is used
@@ -11,11 +11,11 @@ Plugin supports the following rules:
 - C009 - Non-sargable statement used
 - C010 - Defined primary key is not using recommended naming convention
 - C011 - Defined foreign key is not using recommended naming convention
-- C012 - Comparison operator to check if value is null used
+- C012 - Comparison operator (=, <>, !=) to check if value is null used
 - C013 - Defined index name is not using recommended naming convention
-- C014 - OR verb is used in WHERE clause
+- C014 - OR verb is used in a WHERE clause
 - C015 - UNION operator is used
-- C016 - IN/NOT IN is used
+- C016 - IN/NOT IN is used for a subquery
 - C017 - ORDER BY clause does not contain order (ASC/DESC)
 
 ## C001 - WAITFOR is used ##
@@ -135,7 +135,7 @@ PRIMARY KEY (Id)
 
 `ALTER TABLE dbo.Orders ADD CONSTRAINT ClientId FOREIGN KEY (ClientId) REFERENCES dbo.Clients(Id);  `
 
-## C012 - Comparison operator to check if value is null used ##
+## C012 - Comparison operator (=, <>, !=) to check if value is null used ##
 <p>It is not advisable to use comparison operator to check if value is null as comparison operators return UNKNOWN when either or both arguments are NULL. Please use IS NULL or IS NOT NULL instead.</p>
 
 ### Compliant examples ###
@@ -148,11 +148,11 @@ PRIMARY KEY (Id)
 
 ### Non-compliant examples ###
 
-`SELECT * from dbo.test where name = null`
+`SELECT * from dbo.test where name = null;`
 
-`SELECT * from dbo.test where name != null`
+`SELECT * from dbo.test where name != null;`
 
-`SELECT * from dbo.test where name <> null`
+`SELECT * from dbo.test where name <> null;`
 
 ## C013 - Defined index name is not using recommended naming convention ##
 <p>Defined index name is not using recommended naming convention to start with IX_.</p>
@@ -165,7 +165,7 @@ PRIMARY KEY (Id)
 
 `CREATE UNIQUE INDEX Test_Name on dbo.test (Name);`
 
-## C014 - OR verb is used in WHERE clause ##
+## C014 - OR verb is used in a WHERE clause ##
 <p>It is  advisable to consider using UNION/UNION ALL operator instead of OR verb in the WHERE clause.</p>
 
 ### Compliant examples ###
@@ -187,8 +187,8 @@ PRIMARY KEY (Id)
 
 `SELECT name, surname, count from dbo.test union SELECT name, surname, count from dbo.test2;`
 
-## C016 - IN/NOT IN is used ##
-<p>Consider using EXISTS/NOT EXISTS operator instead of IN.</p>
+## C016 - IN/NOT IN is used for a subquery ##
+<p>Consider using EXISTS/NOT EXISTS operator instead of IN for a subquery.</p>
 
 ### Compliant examples ###
 
