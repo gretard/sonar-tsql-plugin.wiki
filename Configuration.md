@@ -10,14 +10,20 @@ It is possible to control plugin behaviour by specifying the following parameter
 - **sonar.tsql.customrules.prefix** - defines file extension which will be looked for in the custom paths so that custom rules can be loaded, defaults to *.customRules*
 - **sonar.tsql.file.suffixes** - defines file extensions which will be scanned and treated as T-SQL language files. Defaults to *.sql*. For example, to scan .prc and .sql files, you can override it on the server side globally in the Administration section or in the project configuration by adding line
 `sonar.tsql.file.suffixes=.sql,.prc`
-
+- **sonar.tsql.sqlcover.report** - absolute or relative path to SQLCover report. If by default results are saved to the base dir of project with name *Coverage.opencoverxml* then nothing can be changed
+- **sonar.tsql.sqlcover.skip** - flag whether to skip SQLCover coverage reporting
+  
 ### Using default configuration ###
-In example, the following settings will force plugin to run *C:\\Program Files (x86)\\SqlCodeGuard\\SqlCodeGuard.Cmd.exe* and pick up any *staticcodeanalysis.results.xml* produced by msbuild which are found in the sources directory
+In this example, the following settings will force plugin:
+-  to run *C:\\Program Files (x86)\\SqlCodeGuard\\SqlCodeGuard.Cmd.exe* and report found issues 
+-  pick up any *staticcodeanalysis.results.xml* produced by msbuild which are found in the base directory and report found issues 
+-  pick up and *Coverage.opencoverxml* SQLCover results found in the base directory 
+  
 <pre>
 sonar.projectKey=test:sql:database1
 sonar.projectName=sql database
 sonar.projectVersion=1.0
-sonar.sources=.
+sonar.sources=src
 sonar.sourceEncoding=UTF-8
 </pre>
 
@@ -42,7 +48,7 @@ sonar.projectVersion=1.0
 sonar.sources=.
 sonar.sourceEncoding=UTF-8
 sonar.tsql.cg.path=-
-sonar.tsql.cg.path=cgreport.xml
+sonar.tsql.cg.report=cgreport.xml
 sonar.tsql.ms.report=msstaticcodeanalysis.results.xml
 </pre>
 
@@ -61,3 +67,4 @@ sonar.language=tsql
 sonar.tsql.customrules.paths=./customRules,c:/rules/
 
 </pre>
+
