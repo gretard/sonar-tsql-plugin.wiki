@@ -1,0 +1,1 @@
+You can read a [post on dzone](https://dzone.com/articles/getting-tsql-project-scanned-with-sonarqube) with details how to setup everything for the plugin to work.
