@@ -3,12 +3,12 @@ It is possible to control plugin behaviour by specifying the following parameter
 
 - **sonar.tsql.cg.path** - path where SQL code guard tool is, defaults to *C:\\Program Files (x86)\\SqlCodeGuard\\SqlCodeGuard.Cmd.exe*
 - **sonar.tsql.cg.report** - SQL Code Guard results file, defaults to *cgresults.xml*, required only if you run analysis manually, before your build
-- **sonar.tsql.cg.skip** - Flag whether to skip SQLCodeGuard sensor - SQLCodeGuard will not be run and none of the issues found by the tool will be reported. Defaults to *false*. (Since 0.8.3+ version)
+- **sonar.tsql.cg.skip** - Flag whether to skip SQLCodeGuard sensor - SQLCodeGuard will not be run and none of the issues found by the tool will be reported. Defaults to *false*. (Since 0.8.2+ version)
 - **sonar.tsql.ms.report** - ms static code analysis report file, defaults to *staticcodeanalysis.results.xml*
-- **sonar.tsql.ms.skip** - Flag whether to skip reporting of issues found by MSBuild. Defaults to *false*. (Since 0.8.3+ version)
+- **sonar.tsql.ms.skip** - Flag whether to skip reporting of issues found by MSBuild. Defaults to *false*. (Since 0.8.2+ version)
 - **sonar.tsql.skip** - flag to skip plugin at all. Defaults to *false*.
-- **sonar.tsql.custom.skip** - Flag whether to skip parsing of code using ANTLR resulting in no syntax highlighting, duplicates detection or reporting of issues found by the plugin's custom rules. Defaults to *false*. (Since 0.8.3+ version)
-- **sonar.tsql.custom.max.file.size** - Maximum file size in megabytes which will be scanned by the plugin resulting in syntax highlighting, duplicates detection and custom issues analysis. Defaults to *10*. (Since 0.8.3+ version)
+- **sonar.tsql.custom.skip** - Flag whether to skip parsing of code using ANTLR resulting in no syntax highlighting, duplicates detection or reporting of issues found by the plugin's custom rules. Defaults to *false*. (Since 0.8.2+ version)
+- **sonar.tsql.custom.max.file.size** - Maximum file size in megabytes which will be scanned by the plugin resulting in syntax highlighting, duplicates detection and custom issues analysis. Defaults to *10*. (Since 0.8.2+ version)
 - **sonar.tsql.customrules.paths** - a comma separated list of paths to the custom rules, defaults to empty value. If you are specifying this value, then on SonarQube server this needs to be absolute paths to files or directories, for example "c:\sonar-rules,c:\sonar\company.customRules,c:\sonar\othercompany.customRules"
 - **sonar.tsql.customrules.prefix** - defines file extension which will be looked for in the custom paths so that custom rules can be loaded, defaults to *.customRules*
 - **sonar.tsql.file.suffixes** - defines file extensions which will be scanned and treated as T-SQL language files. Defaults to *.sql*. For example, to scan .prc and .sql files, you can override it on the server side globally in the Administration section or in the project configuration by adding line
