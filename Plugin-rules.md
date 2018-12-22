@@ -1,6 +1,6 @@
 # Rules #
 
-Plugin supports the following 16 rules:
+Plugin supports the following 15 rules:
 
 - C001 - WAITFOR is used
 - C002 - SELECT * is used
@@ -17,7 +17,6 @@ Plugin supports the following 16 rules:
 - C015 - UNION operator is used
 - C016 - IN/NOT IN is used for a subquery
 - C017 - ORDER BY clause does not contain order (ASC/DESC)
-- C018 - File too large
 
 ## C001 - WAITFOR is used ##
 WAITFOR is used.
@@ -215,7 +214,4 @@ PRIMARY KEY (Id)
 ### Non-compliant examples ###
 
 `SELECT name, surname from dbo.test order by name, surname asc;`
-
-## C018 - File too large ##
-<p>File is too large. Consider splitting it..</p>
 

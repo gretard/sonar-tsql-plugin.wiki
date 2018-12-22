@@ -3,9 +3,18 @@
 Currently, plugin supports naive implementation of ability to match code against custom rules defined in xml files with specific format. Below are the details how to start using and creating custom rules.
 
 
-### Usage ###
-To use custom rules, you need:
 
+### Usage ###
+To use custom rules, you have 2 options:
+- use custom rules as adhoc rules
+- deploy rules on the SonarQube server and sonar project (deprecated)
+  
+#### Using custom rules as adhoc rules ####
+ - Create an xml file with custom rules defined, there is an [example file](https://github.com/gretard/sonar-tsql-plugin/tree/master/examples/example4-adhoc/customRules/myExampleRepo.customRules) at **/customRules/** folder. Each file defines a single repository.
+- Update **sonar.tsql.customrules.paths** settings if needed
+- Run sonar scanner
+
+#### Deploying custom rules on SonarQube server and sonar project ####
  - Create an xml file with custom rules defined, there is an [example file](https://github.com/gretard/sonar-tsql-plugin/raw/master/Example/customRules/myExampleRepo.customRules) at **/Example/customRules/** folder. Each file defines a single repository.
  - Deploy custom rules file/files to SonarQube server's filesystem, i.e. copy file to **C:\sonar\** folder
  - Update **sonar.tsql.customrules.paths** settings in SonarQube server for TSQL plugin (please note, that on SonarQube server paths need to be absolute), i.e.: 
@@ -27,6 +36,8 @@ Mandatory fields for rule:
 - name - rule name
 - internalKey - used to report issues, should be unique among repositories
 - description - rule description
+- severity
+- ruleType - can be BUG, CODE_SMELL
 - ruleImplementation - defines how to detect code against which rules will be applied. There are different options for this item:
 	- names - defines a list of T-SQL parser classes on which rule will be applied. Full list is specified below.
 	- textToFind - defines custom text which will be looked for in the applicable nodes
@@ -75,7 +86,7 @@ Schema can be found at [/sonar-tsql-plugin/src/main/resources/schemas/customRule
 Below is an example of an xml file contents for with rules:
 
 ```
-<sql-rules repoName="Demo rules" repoKey="tsqlDemoRepo">
+<sql-rules repoName="Demo rules" repoKey="tsqlDemoRepo" isAdhoc="true">
   <rule>
         <key>CC001</key>
         <name>Waitfor is used.</name>
